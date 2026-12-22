@@ -6,6 +6,7 @@ export default [
         date: "24 March, 2025",
         last_date_reg: "23 March, 2025",
         image_desk_path: "/vistas_desk.svg",
+        max_members: 3,
         overview: `
         <p>• Vista'24 will be a computer vision competition for participants to show their skills in exploring various exploits in the realm of computer vision.</p>
         <p>• Problem statement will be visible at the start of the competition.</p>

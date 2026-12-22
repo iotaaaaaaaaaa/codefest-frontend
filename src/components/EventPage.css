@@ -1,0 +1,163 @@
+.event-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  min-height: 100vh;
+  padding-left: 5vw;
+  background: #000;
+  color: #fff;
+}
+
+.event-page.no-planet {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-content {
+  min-width: 0;
+}
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.event-page h1,
+.event-page h2 {
+  font-family: "Orbitron", sans-serif;
+  color: var(--accent);
+}
+
+.event-page .landing h1 {
+  font-size: clamp(56px, 9vw, 140px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0 0 35px;
+}
+
+.event-page h2 {
+  font-variant-caps: small-caps;
+  font-weight: 600;
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  font-family: "Orbitron", sans-serif;
+  font-variant-caps: small-caps;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: white;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(#080808, #080808) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      #222,
+      var(--accent),
+      #e5d9d2,
+      var(--accent),
+      #222
+    ) border-box;
+  box-shadow: 0 0 12px
+    color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: rotate-border 4s linear infinite;
+}
+
+.dot {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.event-dates {
+  margin-top: 30px;
+}
+
+.event-dates p {
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.event-dates h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.scroll-hint {
+  margin-top: 35px;
+  color: var(--accent);
+}
+
+.planet-column {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.planet-sticky {
+  position: sticky;
+  top: calc((100vh - min(75vh, 800px)) / 2);
+}
+
+.planet-window {
+  position: relative;
+  overflow: hidden;
+  height: min(75vh, 800px);
+}
+
+.planet-window .globe {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: min(100%, 85vh, 900px);
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+.event-details {
+  padding: 60px 0;
+}
+
+.event-details section {
+  margin-bottom: 60px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-badge {
+    animation: none;
+  }
+}
+
+.event-notice {
+  padding: 10px 18px;
+  margin: 12px 0;
+
+  border: 2px solid color-mix(in srgb, var(--accent) 60%, white);
+  border-radius: 10px;
+
+  background: color-mix(in srgb, var(--accent) 10%, black);
+  color: var(--accent);
+
+  font-family: "Orbitron", sans-serif;
+  font-variant-caps: small-caps;
+  font-weight: 500;
+
+  box-shadow: 0 0 15px
+    color-mix(in srgb, var(--accent) 25%, transparent);
+}

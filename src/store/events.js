@@ -435,6 +435,8 @@ export default [
         id: "3",
         name: "Vista",
         title: "Vista",
+        max_members: "3",
+        subtitle: "Computer Vision",
         date: "26 Jan, 2025, 6 PM IST - 31 Feb, 2025, 11:59PM IST",
         last_date_reg: "January 25, 2025 23:59:00",
         image_desk_path: "/vistas_desk.svg",
