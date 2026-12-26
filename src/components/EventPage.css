@@ -1,7 +1,7 @@
 .event-page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0px;
   min-height: 100vh;
   padding-left: 5vw;
   background: #000;
@@ -17,10 +17,10 @@
 }
 
 .landing {
-  min-height: 100vh;
+  min-height: calc(100vh - 4rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   align-items: flex-start;
 }
 
@@ -107,27 +107,28 @@
 }
 
 .planet-column {
+  --planet-window-height: min(90vh, 950px);
   min-width: 0;
   align-self: stretch;
 }
 
 .planet-sticky {
   position: sticky;
-  top: calc((100vh - min(75vh, 800px)) / 2);
+  top: calc((100vh - var(--planet-window-height)) / 2);
 }
 
 .planet-window {
   position: relative;
   overflow: hidden;
-  height: min(75vh, 800px);
+  height: var(--planet-window-height);
 }
 
 .planet-window .globe {
   position: absolute;
   left: 100%;
   top: 50%;
-  width: min(100%, 85vh, 900px);
-  transform: translate(-50%, -50%) scale(1.22);
+  width: min(100%, 90vh);
+  transform: translate(-50%, -50%) scale(1.4);
 }
 
 .event-details {
@@ -136,6 +137,11 @@
 
 .event-details section {
   margin-bottom: 60px;
+}
+
+.event-details a {
+  color: var(--accent) !important;
+  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

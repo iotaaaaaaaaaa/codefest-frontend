@@ -89,7 +89,7 @@ export const Event = () => {
                     {!isMember ? (
                       <>
                         <button
-                          className="bg-lime-600 text-white p-3 font-bold rounded-lg hover:bg-lime-700"
+                          className="bg-[var(--accent)]-600 text-white p-3 font-bold rounded-lg hover:bg-[var(--accent)]-700"
                           onClick={() => {
                             if (!isAuthenticated)
                               return (window.location.href = "/login");
@@ -102,7 +102,7 @@ export const Event = () => {
 
                         {event.max_members > 1 && (
                           <button
-                            className="bg-green-600 text-white p-3 font-bold rounded-lg hover:bg-green-700"
+                            className="bg-[var(--accent)]-600 text-white p-3 font-bold rounded-lg hover:bg-[var(--accent)]-700"
                             onClick={() => {
                               if (!isAuthenticated)
                                 return (window.location.href = "/login");
@@ -117,7 +117,7 @@ export const Event = () => {
                     ) : (
                       <Link
                         to={`/myTeams#${teamName}`}
-                        className="bg-lime-600 text-white p-3 font-bold rounded-lg"
+                        className="bg-[var(--accent)]-600 text-white p-3 font-bold rounded-lg"
                         onClick={() => setIsRegistrationModalOpen(true)}
                       >
                         My Team
@@ -150,7 +150,7 @@ export const Event = () => {
                     href="https://discord.gg/St3q2sCn"
                     target="_blank"
                     rel="noreferrer"
-                    className="underline text-blue-500"
+                    className="underline text-white"
                   >
                     here
                   </a>
@@ -167,16 +167,19 @@ export const Event = () => {
               )}
 
               {event.unstop && (
-                <div className="mt-6 text-lg font-mono font-bold text-green-500">
+                <div
+                  className="mt-6 text-lg font-mono font-bold"
+                  style={{ color: "var(--accent)" }}
+                >
                   <p>
                     It is mandatory to register on{" "}
                     <a
                       href={event.unstop}
                       target="_blank"
                       rel="noreferrer"
-                      className="underline text-blue-500"
+                      className="underline text-white"
                     >
-                      unstop
+                      Unstop
                     </a>{" "}
                     too!
                   </p>
@@ -209,8 +212,8 @@ export const Event = () => {
               <p>{event.contact}</p>
             </section>
           )}
-        </EventPage>
-      </div>
+        </EventPage >
+      </div >
 
       <Footer />
 

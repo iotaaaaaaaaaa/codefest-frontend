@@ -23,12 +23,28 @@ export const eventThemes = {
   codewars: {
     planet: "mercury",
     subtitle: "Programming",
-    accent: "#c2a99a"
+    accent: "#c2a99a",
+    teamSize: 1
   },
 
   arithmetica: {
     planet: "venus",
     subtitle: "Mathematics",
-    accent: "#d8b781"
+    accent: "#d8b781",
+    teamSize: 1
+  },
+
+  "capture the flag": {
+    planet: "earth",
+    subtitle: "Cybersecurity",
+    accent: "#7FAED6",
+    teamSize: 3
+  },
+
+  haxplore: {
+    planet: "saturn",
+    subtitle: "Hackathon",
+    accent: "#c9ad83",
+    teamSize: 3
   }
 };
