@@ -569,7 +569,7 @@ export default [
         </ul>
     `,
         howto: `
-        <p>• Teams must register individually on the Unstop Page<a href="https://unstop.com/hackathons/haxplore-codefest25-indian-institute-of-technology-iit-bhu-varanasi-1361248?lb=RR1x0PN4&utm_medium=Share&utm_source=shortUrl" style="color:#5865F2 >Unstop Page</a> and the Codefest website.</p>
+        <p>• Teams must register individually on the Unstop Page<a href="https://unstop.com/hackathons/haxplore-codefest25-indian-institute-of-technology-iit-bhu-varanasi-1361248?lb=RR1x0PN4&utm_medium=Share&utm_source=shortUrl" style="color:#5865F2" >Unstop Page</a> and the Codefest website.</p>
         <p>• After registering, participants can form teams of up to 3 members.</p>
         <p>• Ensure GitHub repositories and all submissions adhere to the provided guidelines.</p>
     `,
@@ -628,10 +628,10 @@ export default [
         image_desk_path: "/codewars_desk.png",
         max_members: 1,
         registration_attention:
-            "<p> And, register on <a href='https://www.hackerrank.com/codewars-25' target='_blank' class='text-blue-500 underline'>Hackerrank</a> (using same email on the website)</p>",
+            "<p> And, register on <a href='https://www.hackerrank.com/codewars-25' target='_blank' class='text-[var(--accent)]-500 underline'>Hackerrank</a> (using same email on the website)</p>",
         overview:
             "<p>• Codewars will be a competitive programming contest (only for 1st and 2nd years) where participants are posed with problems of varying difficulties to be solved in a few hours.\
-            • In addition to traditional problem-solving challenges, the contest will include some questions that require a more active, out-of-the-box approach.</p>",
+            <p>• In addition to traditional problem-solving challenges, the contest will include some questions that require a more active, out-of-the-box approach.</p>",
         description:
             "<p>• Platform: HackerRank</p>\
              <p>• Contest date: 4 Jan 2027</p>\

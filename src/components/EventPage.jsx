@@ -2,6 +2,8 @@ import { Planet } from "../planets/index";
 import { eventThemes } from "../store/eventThemes";
 import EventLandingContent from "./EventLandingContent";
 import "./EventPage.css";
+import { useMemo } from "react";
+import TwinklingStars from "./TwinklingStars";
 
 function EventPage({ event, actions, children }) {
   const theme = eventThemes[event.name.toLowerCase()];
@@ -11,6 +13,7 @@ function EventPage({ event, actions, children }) {
       className={`event-page ${theme?.planet ? "" : "no-planet"}`}
       style={{ "--accent": theme?.accent ?? "#cccccc" }}
     >
+      <TwinklingStars count={600} />
       <div className="page-content">
         <EventLandingContent
           title={event.title || event.name}

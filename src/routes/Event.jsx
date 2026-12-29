@@ -136,7 +136,7 @@ export const Event = () => {
                 {user && user.role === "admin" && (
                   <a
                     href={`/event/teams/${event.id}`}
-                    className="bg-blue-500 text-white p-3 rounded-lg font-bold"
+                    className="bg-[var(--accent)]-500 text-white p-3 rounded-lg font-bold"
                   >
                     View Teams
                   </a>
@@ -159,7 +159,7 @@ export const Event = () => {
 
               {event.registration_attention && (
                 <div
-                  className="mt-6 text-lg font-mono"
+                  className="mt-6 text-lg font-orbitron [font-variant-caps:small-caps]"
                   dangerouslySetInnerHTML={{
                     __html: event.registration_attention
                   }}
@@ -168,7 +168,7 @@ export const Event = () => {
 
               {event.unstop && (
                 <div
-                  className="mt-6 text-lg font-mono font-bold"
+                  className="mt-6 text-lg font-orbitron font-bold [font-variant-caps:small-caps]"
                   style={{ color: "var(--accent)" }}
                 >
                   <p>

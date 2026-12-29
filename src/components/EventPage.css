@@ -6,6 +6,65 @@
   padding-left: 5vw;
   background: #000;
   color: #fff;
+  position: relative;
+  isolation: isolate;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stars span {
+  position: absolute;
+  left: var(--star-x);
+  top: var(--star-y);
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: white;
+  opacity: 0.2;
+  animation: random-star-twinkle var(--star-duration) ease-in-out
+    var(--star-delay) infinite alternate;
+}
+
+@keyframes random-star-twinkle {
+  to {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-field span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.event-page > .page-content,
+.event-page > .planet-column {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes stars-twinkle {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-page::before,
+  .event-page::after {
+    animation: none;
+    opacity: 0.6;
+  }
 }
 
 .event-page.no-planet {
@@ -110,6 +169,7 @@
   --planet-window-height: min(90vh, 950px);
   min-width: 0;
   align-self: stretch;
+  z-index: 1;
 }
 
 .planet-sticky {
