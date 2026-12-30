@@ -1,12 +1,16 @@
-import { Planet } from "../planets/index";
+// import { Planet } from "../planets/index";
 import { eventThemes } from "../store/eventThemes";
 import EventLandingContent from "./EventLandingContent";
 import "./EventPage.css";
 import { useMemo } from "react";
 import TwinklingStars from "./TwinklingStars";
+import EventPlanetCanvas from "./eventsSpace/EventPlanetCanvas";
 
 function EventPage({ event, actions, children }) {
   const theme = eventThemes[event.name.toLowerCase()];
+  const needsOrbitRoom =
+    Boolean(theme?.planet) &&
+    theme.planet.toLowerCase() !== "arithmetica";
 
   return (
     <main
@@ -30,14 +34,20 @@ function EventPage({ event, actions, children }) {
       </div>
 
       {theme?.planet && (
-        <aside className="planet-column">
+        <aside
+          className={`planet-column ${needsOrbitRoom ? "planet-column--wide" : ""
+            }`}
+        >
           <div className="planet-sticky">
             <div className="planet-window">
-              <Planet
-                body={theme.planet}
-                animated
+              <EventPlanetCanvas
+                eventName={theme.planet}
+                className="event-planet-canvas"
+                style={{ width: "200%", height: "100%" }}
+                scale={1.2}
                 interactive={false}
-                className="globe"
+                showMoon = {false}
+                transparent
               />
             </div>
           </div>

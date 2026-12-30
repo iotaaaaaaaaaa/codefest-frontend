@@ -11,7 +11,9 @@ function EventLandingContent({
   return (
     <section className="landing">
 
-      <h1>{title}</h1>
+      <h1>
+        {title}
+      </h1>
 
       <EventBadge
         subtitle={subtitle}
@@ -24,10 +26,6 @@ function EventLandingContent({
       </div>
 
       {actions}
-
-      <span className="scroll-hint">
-        ↓ Scroll to explore
-      </span>
     </section>
   );
 }

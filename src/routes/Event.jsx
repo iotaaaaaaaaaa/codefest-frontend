@@ -1,65 +1,89 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import TeamRegistrationModal from "../components/TeamRegistrationModel.jsx";
 import JoinTeamModal from "../components/JoinTeamModal.jsx";
 import events from "../store/events.js";
 import { useUser } from "../context/context.jsx";
-import axios from "../utils/axiosInstance.js";
 import Footer from "../components/Footer.jsx";
 import EventPage from "../components/EventPage";
 
+const BUTTON =
+  "bg-[var(--accent)] text-white px-4 py-3 font-bold rounded-lg hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+
+const PREVIEW_MODES = [
+  "open",
+  "member",
+  "closed",
+  "ended",
+  "loading",
+  "error",
+];
+
 export const Event = () => {
   const { name } = useParams();
+  const { isAuthenticated, user } = useUser();
+  const [modal, setModal] = useState(null);
+
   const event = events.find(
-    (item) => item.name.toLowerCase() === name?.toLowerCase()
+    (item) => item.name?.toLowerCase() === name?.toLowerCase()
   );
-  const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
-  const [isJoinTeamModalOpen, setIsJoinTeamModalOpen] = useState(false);
-  const { isAuthenticated } = useUser();
-  const [isMember, setIsMember] = useState(false);
-  const [teamName, setTeamName] = useState("");
-  const [browser, setBrowser] = useState("");
-  const [registrations_open, setRegistrations_open] = useState(false);
-  const { user } = useUser();
+
+  const searchParams = new URLSearchParams(window.location.search);
+  const requestedPreview = import.meta.env.DEV
+    ? searchParams.get("preview")
+    : null;
+  const previewMode = PREVIEW_MODES.includes(requestedPreview);
+
   if (!event) {
-    return <p>Event not found.</p>;
+    return (
+      <>
+        <Navbar />
+        <main className="bg-[#140C27] p-6 text-center font-mono">
+          <p role="status">Event not found.</p>
+          <Link to="/events" className="text-white-400 underline">
+            Browse events
+          </Link>
+        </main>
+        <Footer />
+      </>
+    );
   }
 
-  const hasEnded = new Date() > new Date(event.last_date_reg);
+  const hasEnded = previewMode
+    ? requestedPreview === "ended"
+    : Date.now() > new Date(event.last_date_reg).getTime();
 
-  function detectBrowser() {
-    const userAgent = navigator.userAgent.toLowerCase();
-    if (userAgent.includes("chrome") && !userAgent.includes("edg")) {
-      return setBrowser("chrome");
-    } else if (userAgent.includes("firefox")) {
-      return setBrowser("firefox");
+  const registrationsOpen =
+    previewMode &&
+    (requestedPreview === "open" || requestedPreview === "member");
+
+  const isMember = previewMode && requestedPreview === "member";
+  const isLoading = previewMode && requestedPreview === "loading";
+  const hasError = previewMode && requestedPreview === "error";
+
+  function openRegistration(type) {
+    if (!isAuthenticated) {
+      window.location.href = "/login";
+      return;
     }
-    setBrowser("default");
+
+    setModal(type);
   }
 
-  useEffect(() => {
-    async function getIsMember() {
-      const res = await axios.get(`/event/is_member/${event.id}`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-      });
-      setIsMember(res.data.isMember);
-      if (res.data.isMember) {
-        setTeamName(res.data.teamName);
-      }
-    }
+  let statusText;
 
-    async function getEvent() {
-      const res = await axios.get(`/event/${event.id}`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-      });
-      setRegistrations_open(res.data.registrations_open);
-    }
-
-    detectBrowser();
-    if (isAuthenticated) getIsMember();
-    getEvent();
-  }, []);
+  if (isLoading) {
+    statusText = "Checking registration…";
+  } else if (hasError) {
+    statusText = "Unable to load event registration";
+  } else if (!registrationsOpen) {
+    statusText = hasEnded
+      ? "Registration Closed"
+      : `Registrations will begin ${
+          event.id === "7" ? "on 3rd Jan 12pm" : "soon"
+        }!`;
+  }
 
   const data = {
     "Detailed Description": event.description,
@@ -70,165 +94,138 @@ export const Event = () => {
     ...(event.prizes && { Prizes: event.prizes }),
   };
 
+  const actions = (
+    <div className="landing-actions">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        {statusText && (
+          <span role="status" className="event-notice">
+            {statusText}
+          </span>
+        )}
+
+        {registrationsOpen && !hasEnded && !isMember && (
+          <>
+            <button
+              type="button"
+              className={BUTTON}
+              onClick={() => openRegistration("create")}
+            >
+              Register Now!
+            </button>
+
+            {event.max_members > 1 && (
+              <button
+                type="button"
+                className={BUTTON}
+                onClick={() => openRegistration("join")}
+              >
+                Join Team
+              </button>
+            )}
+          </>
+        )}
+
+        {isMember && (
+          <Link to="/myTeams" className={BUTTON}>
+            My Team
+          </Link>
+        )}
+
+        {user?.role === "admin" && (
+          <Link to={`/event/teams/${event.id}`} className={BUTTON}>
+            View Teams
+          </Link>
+        )}
+      </div>
+
+      <div className="mt-5">
+        <span className="event-notice">
+          All the information will be communicated{" "}
+          <a
+            href="https://discord.gg/St3q2sCn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline text-white"
+          >
+            here
+          </a>
+        </span>
+      </div>
+
+      {event.registration_attention && (
+        <div
+          className="event-registration-attention mt-6 text-lg font-orbitron [font-variant-caps:small-caps]"
+          dangerouslySetInnerHTML={{
+            __html: event.registration_attention,
+          }}
+        />
+      )}
+
+      {event.unstop && (
+        <p
+          className="event-accent-copy mt-6 text-lg font-orbitron font-bold [font-variant-caps:small-caps]"
+          style={{ color: "var(--accent)" }}
+        >
+          It is mandatory to register on{" "}
+          <a
+            href={event.unstop}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline text-white"
+          >
+            Unstop
+          </a>{" "}
+          too!
+        </p>
+      )}
+    </div>
+  );
+
   return (
     <>
       <Navbar />
 
-      <div
-        className={
-          browser === "firefox" ? "event-firefox" : "event-default"
-        }
-      >
-        <EventPage
-          event={event}
-          actions={
-            <div className="landing-actions">
-              <div className="flex flex-wrap items-center mt-3 gap-3">
-                {registrations_open && !hasEnded ? (
-                  <>
-                    {!isMember ? (
-                      <>
-                        <button
-                          className="bg-[var(--accent)]-600 text-white p-3 font-bold rounded-lg hover:bg-[var(--accent)]-700"
-                          onClick={() => {
-                            if (!isAuthenticated)
-                              return (window.location.href = "/login");
+      <EventPage event={event} actions={actions}>
+        {event.overview && (
+          <section>
+            <h2>Overview</h2>
+            <div dangerouslySetInnerHTML={{ __html: event.overview }} />
+          </section>
+        )}
 
-                            setIsRegistrationModalOpen(true);
-                          }}
-                        >
-                          Register Now!
-                        </button>
+        {Object.entries(data).map(([title, html]) => (
+          <section key={title}>
+            <h2>{title}</h2>
+            <div dangerouslySetInnerHTML={{ __html: html }} />
+          </section>
+        ))}
 
-                        {event.max_members > 1 && (
-                          <button
-                            className="bg-[var(--accent)]-600 text-white p-3 font-bold rounded-lg hover:bg-[var(--accent)]-700"
-                            onClick={() => {
-                              if (!isAuthenticated)
-                                return (window.location.href = "/login");
-
-                              setIsJoinTeamModalOpen(true);
-                            }}
-                          >
-                            Join Team
-                          </button>
-                        )}
-                      </>
-                    ) : (
-                      <Link
-                        to={`/myTeams#${teamName}`}
-                        className="bg-[var(--accent)]-600 text-white p-3 font-bold rounded-lg"
-                        onClick={() => setIsRegistrationModalOpen(true)}
-                      >
-                        My Team
-                      </Link>
-                    )}
-                  </>
-                ) : (
-                  <span className="event-notice">
-                    {hasEnded
-                      ? "Registration Closed"
-                      : `Registrations will begin ${event.id === "7" ? "on 3rd Jan 12pm" : "soon"
-                      } !`}
-                  </span>
-                )}
-
-                {user && user.role === "admin" && (
-                  <a
-                    href={`/event/teams/${event.id}`}
-                    className="bg-[var(--accent)]-500 text-white p-3 rounded-lg font-bold"
-                  >
-                    View Teams
-                  </a>
-                )}
-              </div>
-
-              <div className="mt-5">
-                <span className="event-notice">
-                  All the information will be communicated{" "}
-                  <a
-                    href="https://discord.gg/St3q2sCn"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline text-white"
-                  >
-                    here
-                  </a>
-                </span>
-              </div>
-
-              {event.registration_attention && (
-                <div
-                  className="mt-6 text-lg font-orbitron [font-variant-caps:small-caps]"
-                  dangerouslySetInnerHTML={{
-                    __html: event.registration_attention
-                  }}
-                />
-              )}
-
-              {event.unstop && (
-                <div
-                  className="mt-6 text-lg font-orbitron font-bold [font-variant-caps:small-caps]"
-                  style={{ color: "var(--accent)" }}
-                >
-                  <p>
-                    It is mandatory to register on{" "}
-                    <a
-                      href={event.unstop}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline text-white"
-                    >
-                      Unstop
-                    </a>{" "}
-                    too!
-                  </p>
-                </div>
-              )}
-            </div>
-          }
-        >
-          {event.overview && (
-            <section>
-              <h2>Overview</h2>
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: event.overview
-                }}
-              />
-            </section>
-          )}
-
-          {Object.entries(data).map(([key, value]) => (
-            <section key={key}>
-              <h2>{key}</h2>
-              <div dangerouslySetInnerHTML={{ __html: value }} />
-            </section>
-          ))}
-
-          {event.contact && (
-            <section>
-              <h2>Contact</h2>
-              <p>{event.contact}</p>
-            </section>
-          )}
-        </EventPage >
-      </div >
+        {event.contact && (
+          <section>
+            <h2>Contact</h2>
+            <p>{event.contact}</p>
+          </section>
+        )}
+      </EventPage>
 
       <Footer />
 
-      <TeamRegistrationModal
-        isOpen={isRegistrationModalOpen}
-        onClose={() => setIsRegistrationModalOpen(false)}
-        event={event}
-      />
+      {modal === "create" && (
+        <TeamRegistrationModal
+          isOpen
+          onClose={() => setModal(null)}
+          event={event}
+        />
+      )}
 
-      <JoinTeamModal
-        isOpen={isJoinTeamModalOpen}
-        onClose={() => setIsJoinTeamModalOpen(false)}
-      />
+      {modal === "join" && (
+        <JoinTeamModal
+          isOpen
+          onClose={() => setModal(null)}
+        />
+      )}
     </>
   );
-}
+};
 
 export default Event;
