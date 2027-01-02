@@ -11,6 +11,7 @@ export default {
         }, // Replace with your actual vermilion color
       },
       fontFamily: {
+        orbitron: ["Orbitron", "sans-serif"],
         quicksand: ['Quicksand', 'sans-serif'],
         'robo-slab': ['Roboto Slab', 'serif'],
         pixel: ['"Press Start 2P"', 'sans-serif'],

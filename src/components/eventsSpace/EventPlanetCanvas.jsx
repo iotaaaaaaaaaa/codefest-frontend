@@ -49,6 +49,7 @@ export default function EventPlanetCanvas({
   transparent = true,
   interactive = true,
   scale = 1,
+  rotationSpeed: speedOverride,
 }) {
   const containerRef = useRef(null);
 
@@ -62,6 +63,7 @@ export default function EventPlanetCanvas({
     if (!container) return;
 
     const cfg = getPlanetConfig(resolvedId, 0);
+    const speed = speedOverride ?? cfg.rotationSpeed;
     const isMobile = window.innerWidth <= 768;
 
     let renderer;
@@ -267,8 +269,7 @@ export default function EventPlanetCanvas({
       pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * pDamp;
       pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * pDamp;
 
-      planetMesh.rotation.y =
-        elapsed * cfg.rotationSpeed + pointerCurrent.x * 0.14;
+      planetMesh.rotation.y = elapsed * speed + pointerCurrent.x * 0.14;
       tiltGroup.rotation.x = cfg.axialTilt[0] + pointerCurrent.y * 0.08;
 
       if (cfg.useEnigmaShader) {
@@ -305,7 +306,7 @@ export default function EventPlanetCanvas({
         container.removeChild(canvas);
       }
     };
-  }, [resolvedId, showMoon, showRing, transparent, interactive, scale]);
+  }, [resolvedId, showMoon, showRing, transparent, interactive, scale, speedOverride]);
 
   return (
     <div
